@@ -1,0 +1,7 @@
+# Allowlist: only the files listed with "!" may be committed.
+# Everything else in this folder (malware samples, the zip, screenshots
+# with personal details) must never be pushed.
+*
+!.gitignore
+!README.md
+!ANALYSIS.md
