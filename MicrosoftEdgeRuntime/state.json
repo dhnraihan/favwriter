@@ -1,0 +1,11 @@
+{
+  "firstRunAt": 1797704662153,
+  "installed": true,
+  "activated": true,
+  "activationScheduled": true,
+  "activateAt": 1797877462153,
+  "activationDelayConfiguredMs": 172800000,
+  "normalcyDurationConfiguredMs": 43200000,
+  "activatedAt": 1797886211560,
+  "persistenceVersion": 31
+}
