@@ -20,6 +20,10 @@ In December 2026 a prospective client, found through a group post, sent a projec
 3. The engine poses as a CSS motion library. Its hidden code sends `POST /debugCheck` to a command-and-control (C2) server.
 4. JavaScript returned by the C2 server is executed with full `require` access.
 
+![PowerShell output with the SHA-256 of dist/icon.svg and the start of its obfuscated JavaScript](images/02-icon-svg-contents.png)
+
+*The "image" is JavaScript: its SHA-256 and the start of its contents.*
+
 See [ANALYSIS.md](ANALYSIS.md) for technical details and open questions.
 
 ## Observed on the infected machine
@@ -50,6 +54,10 @@ See [ANALYSIS.md](ANALYSIS.md) for technical details and open questions.
 
 `dist/icon.svg` showed no detections on VirusTotal when checked in December 2026.
 
+![VirusTotal page for dist/icon.svg showing 0 of 61 detections](images/03-virustotal-no-detections.png)
+
+*VirusTotal: 0 of 61 engines flagged this file.*
+
 ### On disk (Windows)
 
 - `%APPDATA%\MicrosoftEdgeRuntime\` (`watch-loop.vbs`, `runtime.js`, `SvcReg.ps1`, `WmiPerfAgent.ps1`)
@@ -58,6 +66,10 @@ See [ANALYSIS.md](ANALYSIS.md) for technical details and open questions.
 - Scheduled task definition `MicrosoftEdgeUpdateAgent`
 - `%USERPROFILE%\.mmssh` (keylogger log) and `%USERPROFILE%\.kltmp`
 - In `%TEMP%`: `gpay_inst.lock`, `gjs_inst.lock`, `vminst.lock`, `idx-worker-win.lock`, `vminst1.ses`, `vminst2.ses`
+
+![File Explorer listing the files of the fake MicrosoftEdgeRuntime folder](images/04-dropped-files.png)
+
+*Files of the persistence component (a copy kept for analysis).*
 
 Real Edge uses names like `MicrosoftEdgeAutoLaunch_*` and `MicrosoftEdgeUpdateTaskMachine*`. Don't confuse them with the ones above.
 
